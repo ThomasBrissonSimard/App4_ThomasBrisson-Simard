@@ -10,10 +10,15 @@ public class CircuitParallele extends Circuit {
 
     @Override
     public double calculerResistance() {
-        double resistance = 0;
+        double resistanceFraction = 0;
+        double resistanceComposant;
         for (Composant composant : composants) {
-            resistance += 1/composant.calculerResistance();
+            resistanceComposant =composant.calculerResistance();
+            if (resistanceComposant != 0) {
+                resistanceFraction += 1/composant.calculerResistance();
+            }
+
         }
-        return Math.pow(resistance, -1);
+        return 1/resistanceFraction;
     }
 }
