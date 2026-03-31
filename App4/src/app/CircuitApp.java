@@ -25,15 +25,6 @@ public class CircuitApp {
       boolean appRunning = true;
       boolean choosing;
       String pathJson;
-//        Composant composant1 = new Resistance(10000);
-//        Composant composant2 = new Resistance(2000);
-//        Composant composant3 = new Resistance(1000);
-//    List<Composant> composants = new ArrayList<>();
-//    composants.add(composant1);
-//    composants.add(composant2);
-//    composants.add(composant3);
-//    Circuit circuit = new CircuitParallele(composants);
-//    System.out.println(circuit.calculerResistance());
 
       while (appRunning) {
           pathJson =null;
@@ -42,7 +33,7 @@ public class CircuitApp {
           //Scan de Json
           try {
 
-             // BufferedReader fichier = new BufferedReader(new FileReader(pathIn));
+
                 File folder = new File(pathIn);
                 if (folder.isDirectory()) {
                     for (File fichier  : folder.listFiles()) {
@@ -50,7 +41,7 @@ public class CircuitApp {
                         nameJson.add(fichier.getName());
                     }
                 }
-              //System.out.println(fichier.readAllLines());
+
 
           }catch (NullPointerException e) {
               System.out.println(e.getMessage());
