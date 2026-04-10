@@ -60,9 +60,14 @@ public class CircuitApp {
 
               }
           }
+
             Composant circuit = CircuitBuilder.construireCircuit(pathJson);
 
-          userInterface.afficherResistance(circuit.calculerResistance());
+          try {
+              userInterface.afficherResistance(circuit.calculerResistance());
+          }catch (NullPointerException e) {
+              System.out.println(e.getMessage());
+          }
 
           appRunning = userInterface.recommencer();
       }
