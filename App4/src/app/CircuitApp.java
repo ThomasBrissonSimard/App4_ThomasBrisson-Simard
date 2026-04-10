@@ -1,16 +1,9 @@
 package app;
 
-import electronique.Circuit;
-import electronique.CircuitParallele;
 import electronique.Composant;
-import electronique.Resistance;
 
 import java.io.*;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-
-import Utile.EntreeUtilisateur;
 
 public class CircuitApp {
 
@@ -57,12 +50,12 @@ public class CircuitApp {
 
                   choosing = false;
               }catch (NumberFormatException e) {
-                  System.out.println("Entrée un nombre valid!");
+                  System.out.println("Entrez un nombre valide!");
 
 
               }
               catch (IndexOutOfBoundsException e) {
-                  System.out.println("Entré un nombre valid entre 0 et "+(listJson.size()-1)+"!");
+                  System.out.println("Entrez un nombre valide entre 0 et "+(listJson.size()-1)+"!");
 
 
               }
@@ -71,7 +64,7 @@ public class CircuitApp {
 
           userInterface.afficherResistance(circuit.calculerResistance());
 
-          appRunning = userInterface.recommancer();
+          appRunning = userInterface.recommencer();
       }
 
 

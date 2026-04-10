@@ -8,11 +8,14 @@ import java.util.ArrayList;
 public class CircuitUserInterface {
     public static final char CHAR_RES = 'Ω';
 
-    public static final char CHAR_RECOMMANCER = 'R';
+    public static final char CHAR_RECOMMENCER = 'R';
     public static final char CHAR_QUITTER = 'Q';
+    public static final char CHAR_CONFIRM = 'C';
+    public static final char CHAR_DENY = 'D';
     public static final String STRING_RECOMMANCER = "Tester un autre fichier : Relance le cycle de sélection.";
     public static final String STRING_QUITTER = "Quitter : Ferme proprement l'application avec un message de confirmation.";
-
+    public static final String STRING_CONFIRM = "Confirmer";
+    public static final String STRING_DENY = "Annuler";
 
     String[] names;
 
@@ -24,28 +27,55 @@ public class CircuitUserInterface {
         }
     }
 
-    public boolean recommancer() {
-        char c;
-        String q ="["+CHAR_RECOMMANCER+"] "+STRING_RECOMMANCER+
+    public boolean recommencer() {
+
+        String q ="["+ CHAR_RECOMMENCER +"] "+STRING_RECOMMANCER+
                 "\n"+"["+CHAR_QUITTER+"] "+STRING_QUITTER;
-        try {
-            c = Character.toUpperCase(EntreeUtilisateur.lireChar(q));
-        }catch (IllegalArgumentException e) {
-            System.out.println("Entrée un caractère valid!");
-            c = '0';
-        }
+        char c =choixUtilisateur(q);
 
         switch (c) {
-            case CHAR_RECOMMANCER:
+            case CHAR_RECOMMENCER:
                 return true;
 
             case CHAR_QUITTER:
+                if (confirmer()) {
+                    return false;
+                }
+                return recommencer();
+
+            default:
+                System.out.println("Entrez un choix valide! ( "+ CHAR_RECOMMENCER +", "+CHAR_QUITTER+" )");
+                return recommencer();
+
+        }
+    }
+
+    public boolean confirmer() {
+
+        String q ="["+ CHAR_CONFIRM +"] "+STRING_CONFIRM+
+                "\n"+"["+CHAR_DENY+"] "+STRING_DENY;
+        char c =choixUtilisateur(q);
+
+        switch (c) {
+            case CHAR_CONFIRM:
+                return true;
+
+            case CHAR_DENY:
                 return false;
 
             default:
-                System.out.println("Entrée un choix valide! ( "+CHAR_RECOMMANCER+", "+CHAR_QUITTER+" )");
-                return recommancer();
+                System.out.println("Entrez un choix valide! ( "+ CHAR_RECOMMENCER +", "+CHAR_QUITTER+" )");
+                return confirmer();
 
+        }
+    }
+
+    public char choixUtilisateur(String q) {
+        try {
+           return Character.toUpperCase(EntreeUtilisateur.lireChar(q));
+        }catch (IllegalArgumentException e) {
+            System.out.println("Entrez un caractère valide!");
+           return '0';
         }
     }
 
